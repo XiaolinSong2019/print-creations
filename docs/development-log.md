@@ -195,3 +195,12 @@ Status: Ready for review
 - Frontend verification: 12 tests passed. ESLint and the production build passed.
 - PostgreSQL verification: approval saved a $25.50 fee at version 1. Revocation cleared the fee at version 2. The quote remained `NEW`, with `rush_requested=true` and `rush_approved=false`.
 - The audit table contained exactly two entries for the test quote, both recorded under `admin`: one approval and one revocation.
+
+## PC-011: Admin Order Status Updates
+
+- Status: Ready for review
+- Issue: #21
+- Added `PATCH /api/admin/quotes/{referenceNumber}/status` for Admin-confirmed status changes.
+- A valid change saves the new status, its history entry, and one pending customer notification in the same PostgreSQL transaction.
+- Tests cover authorization, stale versions, concurrent retries, and rollback when the notification cannot be saved.
+- Local verification on 2026-11-24: `./mvnw clean verify` passed with 29 tests, 0 failures, 0 errors, and 0 skipped.

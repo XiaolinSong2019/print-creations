@@ -35,6 +35,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/admin/quotes/{referenceNumber}").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.GET, "/api/admin/csrf").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.PATCH, "/api/admin/quotes/{referenceNumber}/rush-approval").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.PATCH, "/api/admin/quotes/{referenceNumber}/status").hasRole("ADMIN")
                         .anyRequest().denyAll()
                 )
                 .httpBasic(Customizer.withDefaults())
